@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-ink-950 text-ink-100 antialiased;
+}
+
+::selection {
+  background: rgba(224, 149, 38, 0.35);
+}
+
+/* Thin, dark scrollbars to keep chrome quiet */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #33465c transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #33465c;
+  border-radius: 8px;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blur-up image placeholder */
+.img-blur-up {
+  background-size: cover;
+  background-position: center;
+}
+.img-blur-up img {
+  transition: opacity 0.6s ease;
+}
+
+/* Locked/teaser sections */
+.locked-blur {
+  filter: blur(7px) saturate(0.85);
+  user-select: none;
+  pointer-events: none;
+}
+
+.watermark {
+  position: relative;
+}
+.watermark::after {
+  content: "PREVIEW — UNLOCK FULL REPORT";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: rgba(230, 237, 243, 0.28);
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+/* Maplibre chrome adjustments */
+.maplibregl-ctrl-attrib {
+  background: rgba(10, 15, 20, 0.7) !important;
+  color: #9db0c0 !important;
+  font-size: 10px !important;
+}
+.maplibregl-ctrl-attrib a {
+  color: #9db0c0 !important;
+}
+.maplibregl-ctrl-group {
+  background: #141e29 !important;
+  border: 1px solid #243447;
+}
+.maplibregl-ctrl-group button {
+  filter: invert(0.85);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 1.6s ease-in-out infinite;
+}
+
+/* Print styles: the report prints as the PDF deliverable */
+@media print {
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-block {
+    break-inside: avoid;
+  }
+  .print-light {
+    background: #fff !important;
+    color: #111 !important;
+    border-color: #ddd !important;
+  }
+  .print-light * {
+    color: #111 !important;
+    border-color: #ddd !important;
+  }
+}
